@@ -4,6 +4,7 @@ import com.joysistvi.recordingapp.cliview.AlbumView;
 import com.joysistvi.recordingapp.cliview.ArtistView;
 import com.joysistvi.recordingapp.cliview.SongView;
 import com.joysistvi.recordingapp.config.DbConnection;
+import com.joysistvi.recordingapp.model.AlbumServiceImpl;
 import com.joysistvi.recordingapp.repository.*;
 import com.joysistvi.recordingapp.service.*;
 import java.util.Scanner;

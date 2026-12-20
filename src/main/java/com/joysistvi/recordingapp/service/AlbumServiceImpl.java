@@ -66,6 +66,10 @@ public class AlbumServiceImpl implements AlbumService {
             System.out.println("Validation Error: Album name must not be blank.");
             return false;
         }
+        if (artistId <= 0) {
+            System.out.println("Validation Error: Artist ID must be positive.");
+            return false;
+        }
         if (!isValidYear(year) || !artistExists(artistId)) {
             return false;
         }
@@ -79,6 +83,10 @@ public class AlbumServiceImpl implements AlbumService {
         }
         if (name == null || name.trim().isEmpty()) {
             System.out.println("Validation Error: Album name must not be blank.");
+            return false;
+        }
+        if (artistId <= 0) {
+            System.out.println("Validation Error: Artist ID must be positive.");
             return false;
         }
         if (!isValidYear(year) || !artistExists(artistId)) {
