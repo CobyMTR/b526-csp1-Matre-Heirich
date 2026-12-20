@@ -42,5 +42,6 @@ public class Album {
     public void setArtistName(String artistName) { this.artistName = artistName; }
 
     public boolean isArchived() { return archived; }
+    public boolean getArchived() { return archived; }
     public void setArchived(boolean archived) { this.archived = archived; }
 }

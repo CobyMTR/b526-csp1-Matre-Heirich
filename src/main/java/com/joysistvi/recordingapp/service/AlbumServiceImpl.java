@@ -62,7 +62,7 @@ public class AlbumServiceImpl implements AlbumService {
 
     @Override
     public boolean createAlbum(String name, int year, int artistId) {
-        if (name == null || name.isBlank()) {
+        if (name == null || name.trim().isEmpty()) {
             System.out.println("Validation Error: Album name must not be blank.");
             return false;
         }
@@ -77,7 +77,7 @@ public class AlbumServiceImpl implements AlbumService {
         if (!isValidId(id, "Album")) {
             return false;
         }
-        if (name == null || name.isBlank()) {
+        if (name == null || name.trim().isEmpty()) {
             System.out.println("Validation Error: Album name must not be blank.");
             return false;
         }
@@ -118,7 +118,7 @@ public class AlbumServiceImpl implements AlbumService {
 
     @Override
     public List<Album> searchAlbums(String keyword) {
-        if (keyword == null || keyword.isBlank()) {
+        if (keyword == null || keyword.trim().isEmpty()) {
             System.out.println("Validation Error: Search keyword must not be blank.");
             return Collections.emptyList();
         }
