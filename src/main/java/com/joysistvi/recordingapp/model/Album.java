@@ -8,13 +8,12 @@ public class Album {
     private String artistName;
     private boolean archived;
 
+
     public Album() {
     }
 
-    public Album(String name, int year, int artistId) {
-        this.name = name;
-        this.year = year;
-        this.artistId = artistId;
+    public Album(int id, String name, int year, int artistId, String artistName) {
+        this(id, name, year, artistId, artistName, false);
     }
 
     public Album(int id, String name, int year, int artistId, String artistName, boolean archived) {
@@ -26,22 +25,64 @@ public class Album {
         this.archived = archived;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public Album(String name, int year, int artistId) {
+        this.name = name;
+        this.year = year;
+        this.artistId = artistId;
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    }
 
-    public int getYear() { return year; }
-    public void setYear(int year) { this.year = year; }
+    public int getId() {
+        return id;
+    }
 
-    public int getArtistId() { return artistId; }
-    public void setArtistId(int artistId) { this.artistId = artistId; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public String getArtistName() { return artistName; }
-    public void setArtistName(String artistName) { this.artistName = artistName; }
+    public String getName() {
+        return name;
+    }
 
-    public boolean isArchived() { return archived; }
-    public boolean getArchived() { return archived; }
-    public void setArchived(boolean archived) { this.archived = archived; }
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
+
+    public int getArtistId() {
+        return artistId;
+    }
+
+    public void setArtistId(int artistId) {
+        this.artistId = artistId;
+    }
+
+    public String getArtistName() {
+        return artistName;
+    }
+
+    public void setArtistName(String artistName) {
+        this.artistName = artistName;
+    }
+
+    public boolean getArchived() {
+        return archived;
+    }
+
+    public boolean isArchived() {
+        return archived;
+    }
+
+    public void setArchived(boolean archived) {
+        this.archived = archived;
+    }
+
+
 }

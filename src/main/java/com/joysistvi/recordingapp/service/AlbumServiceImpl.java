@@ -2,44 +2,14 @@ package com.joysistvi.recordingapp.service;
 
 import com.joysistvi.recordingapp.model.Album;
 import com.joysistvi.recordingapp.repository.AlbumRepository;
-import com.joysistvi.recordingapp.repository.ArtistRepository;
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 public class AlbumServiceImpl implements AlbumService {
     private final AlbumRepository albumRepository;
-    private final ArtistRepository artistRepository;
 
-    public AlbumServiceImpl(AlbumRepository albumRepository, ArtistRepository artistRepository) {
+    public AlbumServiceImpl(AlbumRepository albumRepository) {
         this.albumRepository = albumRepository;
-        this.artistRepository = artistRepository;
-    }
-
-    private boolean isValidYear(int year) {
-        if (year < 1900 || year > 2100) {
-            System.out.println("Validation Error: Year must be between 1900 and 2100.");
-            return false;
-        }
-        return true;
-    }
-
-    private boolean isValidId(int id, String label) {
-        if (id <= 0) {
-            System.out.println("Validation Error: " + label + " ID must be positive.");
-            return false;
-        }
-        return true;
-    }
-
-    private boolean artistExists(int artistId) {
-        if (!isValidId(artistId, "Artist")) {
-            return false;
-        }
-        if (artistRepository.findById(artistId) == null) {
-            System.out.println("Validation Error: Artist ID " + artistId + " does not exist.");
-            return false;
-        }
-        return true;
     }
 
     @Override
@@ -53,24 +23,8 @@ public class AlbumServiceImpl implements AlbumService {
     }
 
     @Override
-    public Album getAlbumById(int id) {
-        if (!isValidId(id, "Album")) {
-            return null;
-        }
-        return albumRepository.findById(id);
-    }
-
-    @Override
     public boolean createAlbum(String name, int year, int artistId) {
-        if (name == null || name.trim().isEmpty()) {
-            System.out.println("Validation Error: Album name must not be blank.");
-            return false;
-        }
-        if (artistId <= 0) {
-            System.out.println("Validation Error: Artist ID must be positive.");
-            return false;
-        }
-        if (!isValidYear(year) || !artistExists(artistId)) {
+        if (!isValidAlbumInput(name, year, artistId)) {
             return false;
         }
         return albumRepository.save(new Album(name.trim(), year, artistId));
@@ -78,31 +32,21 @@ public class AlbumServiceImpl implements AlbumService {
 
     @Override
     public boolean updateAlbum(int id, String name, int year, int artistId) {
-        if (!isValidId(id, "Album")) {
+        if (id <= 0) {
+            System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
-        if (name == null || name.trim().isEmpty()) {
-            System.out.println("Validation Error: Album name must not be blank.");
+        if (!isValidAlbumInput(name, year, artistId)) {
             return false;
         }
-        if (artistId <= 0) {
-            System.out.println("Validation Error: Artist ID must be positive.");
-            return false;
-        }
-        if (!isValidYear(year) || !artistExists(artistId)) {
-            return false;
-        }
-        Album album = new Album();
-        album.setId(id);
-        album.setName(name.trim());
-        album.setYear(year);
-        album.setArtistId(artistId);
+        Album album = new Album(id, name.trim(), year, artistId, null);
         return albumRepository.update(album);
     }
 
     @Override
     public boolean deleteAlbum(int id) {
-        if (!isValidId(id, "Album")) {
+        if (id <= 0) {
+            System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
         return albumRepository.deleteById(id);
@@ -110,7 +54,8 @@ public class AlbumServiceImpl implements AlbumService {
 
     @Override
     public boolean archiveAlbum(int id) {
-        if (!isValidId(id, "Album")) {
+        if (id <= 0) {
+            System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
         return albumRepository.archiveById(id);
@@ -118,7 +63,8 @@ public class AlbumServiceImpl implements AlbumService {
 
     @Override
     public boolean restoreAlbum(int id) {
-        if (!isValidId(id, "Album")) {
+        if (id <= 0) {
+            System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
         return albumRepository.restoreById(id);
@@ -127,9 +73,36 @@ public class AlbumServiceImpl implements AlbumService {
     @Override
     public List<Album> searchAlbums(String keyword) {
         if (keyword == null || keyword.trim().isEmpty()) {
-            System.out.println("Validation Error: Search keyword must not be blank.");
-            return Collections.emptyList();
+            System.out.println("Validation Error: Search keyword cannot be blank.");
+            return new ArrayList<>();
         }
-        return albumRepository.searchByName(keyword.trim());
+
+        List<Album> results = albumRepository.searchByName(keyword.trim());
+        return results != null ? results : new ArrayList<>();
+    }
+
+    // Sa AlbumServiceImpl
+    @Override
+    public Album getAlbumById(int id) {
+        if (id <= 0) {
+            return null;
+        }
+        return albumRepository.findById(id);
+    }
+
+    private boolean isValidAlbumInput(String name, int year, int artistId) {
+        if (name == null || name.trim().isEmpty()) {
+            System.out.println("Validation Error: Album name cannot be blank.");
+            return false;
+        }
+        if (year < 1900 || year > 2100) {
+            System.out.println("Validation Error: Release year must be between 1900 and 2100.");
+            return false;
+        }
+        if (artistId <= 0) {
+            System.out.println("Validation Error: Artist ID must be greater than 0.");
+            return false;
+        }
+        return true;
     }
 }

@@ -2,7 +2,6 @@ package com.joysistvi.recordingapp.repository;
 
 import com.joysistvi.recordingapp.config.DbConnection;
 import com.joysistvi.recordingapp.model.Artist;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,9 +9,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+// IS-A Relationship
+// HAS-A Relationship
 public class ArtistRepositoryImpl implements ArtistRepository {
+
+    // Composition
     private final DbConnection dbConnection;
 
+    // Constructor Injection
     public ArtistRepositoryImpl(DbConnection dbConnection) {
         this.dbConnection = dbConnection;
     }
@@ -76,7 +80,7 @@ public class ArtistRepositoryImpl implements ArtistRepository {
 
     @Override
     public boolean update(Artist artist) {
-        String query = "UPDATE artists SET name = ? WHERE id = ?";
+        String query = "UPDATE artists SET name = ? WHERE id = ? AND is_archived = 0";
 
         try (Connection conn = dbConnection.connect();
              PreparedStatement prep = conn.prepareStatement(query)) {
@@ -100,7 +104,11 @@ public class ArtistRepositoryImpl implements ArtistRepository {
             prep.setInt(1, id);
             return prep.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Repository Error (deleteById): " + e.getMessage());
+            if (e.getErrorCode() == 1451) {
+                System.out.println("Cannot delete artist: albums are still linked to it. Archive or delete those albums first.");
+            } else {
+                System.out.println("Repository Error (deleteById): " + e.getMessage());
+            }
             return false;
         }
     }
